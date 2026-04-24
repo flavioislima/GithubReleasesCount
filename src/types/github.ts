@@ -16,10 +16,13 @@ export interface GitHubRelease {
   assets: GitHubAsset[];
 }
 
+import type { Architecture } from '../services/github';
+
 export interface AssetDownloadData {
   name: string;
   downloadCount: number;
   extension: string;
+  architecture: Architecture;
   date: string;
   releaseName: string;
 }
