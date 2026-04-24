@@ -6,7 +6,7 @@ import { TimeChart } from './components/TimeChart';
 import { DownloadStats } from './components/DownloadStats';
 import { TopReleases } from './components/TopReleases';
 import { OSFilter } from './components/OSFilter';
-import { fetchReleases, getFileExtension } from './services/github';
+import { fetchReleases, getFileExtension, detectArchitecture } from './services/github';
 import { fetchFlathubStats, type FlathubStats } from './services/flathub';
 import type { GitHubRelease, AssetDownloadData, ExtensionStats } from './types/github';
 
@@ -62,6 +62,7 @@ function App() {
         name: asset.name,
         downloadCount: asset.download_count,
         extension: getFileExtension(asset.name),
+        architecture: detectArchitecture(asset.name),
         date: release.published_at,
         releaseName: release.name || release.tag_name,
       }))
